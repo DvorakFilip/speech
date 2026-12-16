@@ -1,6 +1,6 @@
 # Speech (to text) - fork of Hyprflow
 
-A simple, open-source voice-to-text tool for Linux. Press a keybind to record, press again to stop, transcribed text appears in your active window.
+A simple, open-source voice-to-text tool for Linux. Press a keybind to record, press again to stop, transcribed text appears in your active window. Run `flow cancel` (or bind it to a key) to stop a recording and discard it without transcribing.
 
 The text is typed directly with `wtype`, so your clipboard is never touched. Only printable characters are typed: line breaks, tabs and other control characters are filtered out, so a transcript can never press Enter, Tab, Escape, Backspace, Delete or a modifier.
 
