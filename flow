@@ -94,7 +94,7 @@ esac
 if pgrep -u "$UID" -f "pw-record.*hyprflow" >/dev/null 2>&1; then
   pkill -SIGINT -u "$UID" -f "pw-record.*hyprflow"
   stop_animation
-  TEXT=$("$WHISPER_BIN" -m "$WHISPER_MODEL" -f "$AUDIO_FILE" --no-prints --no-timestamps | sanitize_text)
+  TEXT=$("$WHISPER_BIN" -m "$WHISPER_MODEL" -f "$AUDIO_FILE" -l auto --no-prints --no-timestamps | sanitize_text)
   rm -f "$STATE_FILE" "$AUDIO_FILE"
   # Type the text directly (the clipboard is left untouched). "--" stops wtype
   # from reading text that starts with "-" as an option such as -k or -M.
