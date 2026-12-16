@@ -1,4 +1,4 @@
-# Hyprflow
+# Speech (to text) - fork of Hyprflow
 
 A simple, open-source voice-to-text tool for Linux. Press a keybind to record, press again to stop, transcribed text appears in your active window.
 
