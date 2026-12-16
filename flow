@@ -74,6 +74,23 @@ sanitize_text() {
     LC_ALL=C sed 's/\xc2[\x80-\x9f]//g; s/^ *//; s/ *$//'
 }
 
+# "flow cancel": stop the recording and discard it without transcribing.
+# Any other argument is rejected, so a typo can't fall through to the toggle
+# below and type a transcript.
+case "${1:-}" in
+"") ;;
+cancel)
+  pkill -SIGINT -u "$UID" -f "pw-record.*hyprflow"
+  stop_animation
+  rm -f "$STATE_FILE" "$AUDIO_FILE"
+  exit 0
+  ;;
+*)
+  echo "Usage: $(basename "$0") [cancel]" >&2
+  exit 1
+  ;;
+esac
+
 if pgrep -u "$UID" -f "pw-record.*hyprflow" >/dev/null 2>&1; then
   pkill -SIGINT -u "$UID" -f "pw-record.*hyprflow"
   stop_animation
